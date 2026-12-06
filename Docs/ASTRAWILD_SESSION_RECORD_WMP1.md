@@ -1,4 +1,4 @@
-# ASTRAWILD — WMP-1 SESSION RECORD (2026-12-03)
+# ASTRAWILD — WMP-1 SESSION RECORD (2026-12-03, updated 2026-12-06)
 
 > Session: "ทำต่อให้เสร็จหน่อยนะ" (finish the pending work) + "ก็ใช้ปล๊คอินนี้ไง จะอะไรโทเค็น"
 > (use the GitHub plugin — no PAT needed). Pushed via the GitHub REST plugin.
@@ -16,7 +16,7 @@
 - `Design/design_data.json` and all staged DataTable JSONs likewise
   tracked + pushed at `813b41f`.
 
-## 2. New tool: `Scripts/render_world_map.py` (this commit)
+## 2. New tool: `Scripts/render_world_map.py` (commit `c6769a2`)
 
 Assembles the 12 REAL .r16 heightmaps (seed 1337) into ONE overhead world
 map, 3.2 × 2.4 km:
@@ -31,20 +31,23 @@ map, 3.2 × 2.4 km:
 - Sample render delivered to the owner OUT-OF-REPO (PNG); regenerate
   anywhere: `python3 Scripts/render_world_map.py`.
 
-## 3. design_data.json re-stamp (LOCAL commit `d659068` — pending push)
+## 3. design_data.json re-stamp (LOCAL commit `d91feb8` — pending push)
 
 - Validator at `813b41f` was RED: envelope stamped `b42d031` (the CP-03
   regeneration ran pre-commit — same pattern as the `baa8478` precedent).
-- Regenerated at `813b41f` → `validate_design_data` **78/78**; only the
+- Regenerated at `c6769a2` → `validate_design_data` **78/78**; only the
   envelope fields moved (generated + repo_head; census 15/15 unchanged).
-- This recreates the 2026-12-02 session's local-only `61a0e1c`, which was
-  lost to a sandbox recycle before it could be pushed.
+- Recreated THREE times, each lost to a sandbox recycle before push:
+  `61a0e1c` (2026-12-02) → `d659068` (WMP-1, pre-recycle) → `d91feb8`
+  (post-recycle re-stamp, 2026-12-06). The diff is always exactly 2
+  lines — cheap to recreate deterministically, never hand-typed.
 - The 738,940-byte file exceeds what the REST plugin can transmit, so the
   commit ships to the owner as bundle + patch alongside this record:
-  `astrawild-wmp1-restamp.bundle` / `astrawild-wmp1-restamp.patch`.
-  Any later push-capable session (PAT or git credential) applies it:
-  `git fetch astrawild-wmp1-restamp.bundle final-completion:wmp1`
-  then `git merge wmp1` + push — or `git am astrawild-wmp1-restamp.patch`.
+  `astrawild-wmp1-restamp.bundle` / `astrawild-wmp1-restamp.patch`
+  (against `c6769a2`). Any later push-capable session (PAT or git
+  credential) applies it: `git fetch astrawild-wmp1-restamp.bundle
+  final-completion:wmp1` then `git merge wmp1` + push — or
+  `git am astrawild-wmp1-restamp.patch`.
 - Source/ is clean after it, so the envelope stays green at every later
   docs/tooling tip.
 
